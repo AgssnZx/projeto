@@ -1,0 +1,161 @@
+/* ------------------------------
+   RESET E BASE
+--------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* TEMA CLARO E ESCURO AUTOMÁTICO */
+:root {
+  --primary: #0044cc;
+  --primary-light: #4d79ff;
+  --bg: #f5f7fa;
+  --text: #222;
+  --card-bg: #fff;
+  --card-border: #ddd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #4d79ff;
+    --primary-light: #7f9bff;
+    --bg: #1c1c28;
+    --text: #eaeaea;
+    --card-bg: #2a2a38;
+    --card-border: #444;
+  }
+}
+
+/* ------------------------------
+   NAVBAR
+--------------------------------*/
+.navbar {
+  width: 100%;
+  background: var(--primary);
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.navbar a {
+  color: white;
+  font-weight: 600;
+  font-size: 18px;
+  text-decoration: none;
+  padding-bottom: 5px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: var(--primary-light);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+  width: 100%;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: var(--primary-light);
+  bottom: -2px;
+  left: 0;
+  transition: 0.3s ease;
+}
+
+/* ------------------------------
+   CONTAINERS E TÍTULOS
+--------------------------------*/
+.page-title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 15px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ------------------------------
+   CARDS
+--------------------------------*/
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 18px;
+  border-radius: 10px;
+  margin: 15px auto;
+  width: 90%;
+  max-width: 650px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* ------------------------------
+   BOTÕES
+--------------------------------*/
+button {
+  background: var(--primary);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--primary-light);
+}
+
+/* ------------------------------
+   INPUTS
+--------------------------------*/
+input, select {
+  width: 90%;
+  max-width: 400px;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 16px;
+}
+
+/* ------------------------------
+   HOME DESCRIÇÃO
+--------------------------------*/
+.home-text {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
